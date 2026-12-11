@@ -1,0 +1,134 @@
+
+package com.example.gomovie;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.MediaController;
+import android.widget.Toast;
+import android.widget.VideoView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public class action6 extends AppCompatActivity {
+
+    private ImageButton back1;
+    private Button res6, time1, time2, time3;
+    private VideoView myVideoView;
+
+    private String selectedTime = "";
+    private final String movieTitle = "Underground";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_action6);
+
+        back1 = findViewById(R.id.back1);
+        res6 = findViewById(R.id.res6);
+        time1 = findViewById(R.id.time1);
+        time2 = findViewById(R.id.time2);
+        time3 = findViewById(R.id.time3);
+        myVideoView = findViewById(R.id.myVideoView);
+
+        // Retour vers la catégorie Action
+        back1.setOnClickListener(view -> {
+            Intent intent = new Intent(action6.this, action.class);
+            startActivity(intent);
+            finish();
+        });
+
+        // Sélection des horaires
+        time1.setOnClickListener(view -> selectTime(time1, "15h30"));
+        time2.setOnClickListener(view -> selectTime(time2, "17h30"));
+        time3.setOnClickListener(view -> selectTime(time3, "20h30"));
+
+        // Ajouter Underground au panier
+        res6.setOnClickListener(view -> {
+
+            if (selectedTime.isEmpty()) {
+                Toast.makeText(action6.this,
+                        "Veuillez choisir un horaire !",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            saveReservation(movieTitle, selectedTime);
+
+            Toast.makeText(action6.this,
+                    "Underground ajouté au panier !",
+                    Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(action6.this, cart.class);
+            startActivity(intent);
+        });
+
+        // Lecture de la vidéo
+        Uri videoUri = Uri.parse(
+                "android.resource://" + getPackageName() + "/" + R.raw.underground
+        );
+
+        myVideoView.setVideoURI(videoUri);
+
+        MediaController mediaController = new MediaController(this);
+        mediaController.setAnchorView(myVideoView);
+        myVideoView.setMediaController(mediaController);
+
+        myVideoView.start();
+    }
+
+    // Sélectionner un seul horaire
+    private void selectTime(Button selectedButton, String time) {
+
+        selectedTime = time;
+
+        time1.setBackgroundResource(R.drawable.buttoncolor);
+        time2.setBackgroundResource(R.drawable.buttoncolor);
+        time3.setBackgroundResource(R.drawable.buttoncolor);
+
+        selectedButton.setBackgroundColor(
+                getResources().getColor(R.color.gg)
+        );
+    }
+
+    // Enregistrer la réservation dans SharedPreferences
+    private void saveReservation(String movie, String time) {
+
+        SharedPreferences preferences = getSharedPreferences(
+                "GoMovieReservations",
+                MODE_PRIVATE
+        );
+
+        String savedData = preferences.getString("reservations", "[]");
+
+        try {
+            JSONArray reservations = new JSONArray(savedData);
+
+            JSONObject reservation = new JSONObject();
+            reservation.put("movie", movie);
+            reservation.put("time", time);
+
+            reservations.put(reservation);
+
+            preferences.edit()
+                    .putString("reservations", reservations.toString())
+                    .apply();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+
+            Toast.makeText(this,
+                    "Erreur lors de l'enregistrement",
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+}
