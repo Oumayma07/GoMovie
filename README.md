@@ -1,107 +1,70 @@
-📌 About the Project
 
-GoMovie is an Android mobile application that allows users to explore a movie catalog, discover different movie categories, save their favorite films, manage their reservations, and complete a payment process through an intuitive interface.
+# 🎬 GoMovie – Movie Discovery & Reservation App
 
-The application focuses on providing a smooth user experience with organized screens, a modern design, and easy navigation.
+<p align="center">
+  <strong>Discover Movies • Explore Categories • Reserve Your Favorite Films</strong>
+</p>
 
-✨ Features
+<p align="center">
+  An Android application designed to provide users with a simple and enjoyable movie browsing and reservation experience.
+</p>
 
-User Authentication: Login and registration interfaces.
+---
 
-Movie Catalog: Browse and discover available movies.
+## 📌 About the Project
 
-Movie Categories: Explore Action, Comedy, Drama, and Disney movies.
+GoMovie is an Android mobile application that allows users to explore a movie catalog, discover different movie categories, save their favorite films, manage their selections, and access the reservation and payment interfaces.
 
-Movie Details: Access movie information.
+The application offers an intuitive interface, organized screens, and easy navigation to improve the movie discovery experience.
 
-Favorites: Save and manage favorite movies.
+## ✨ Features
 
-Shopping Cart: Add and manage selected movies.
+- 🔐 User Login and Registration
+- 🎬 Movie Catalog
+- 🔎 Movie Exploration
+- 🎭 Movie Categories:
+  - Action
+  - Comedy
+  - Drama
+  - Disney
+- ❤️ Favorites Management
+- 🛒 Shopping Cart
+- 🎟️ Movie Reservation
+- 💳 Payment Interface
+- 👤 User Profile
 
-Reservation: Manage the movie reservation process.
+## 🛠️ Technologies Used
 
-Payment Interface: Access the payment screen.
+| Technology | Description |
+|---|---|
+| Java | Application development |
+| XML | User interface design |
+| Android Studio | Development environment |
+| Gradle | Build automation |
+| Git | Version control |
+| GitHub | Source code hosting |
 
-User Profile: View and manage profile information.
+## 📱 Application Screens
 
-Movie Exploration: Discover movies through the Explore section.
+| Screen | Description |
+|---|---|
+| Login | User authentication |
+| Register | Account creation |
+| Intro | Application introduction |
+| Home | Main movie interface |
+| Explore | Browse movies |
+| Favorites | Manage favorite movies |
+| Action | Action movie category |
+| Comedy | Comedy movie category |
+| Drama | Drama movie category |
+| Disney | Disney movie category |
+| Cart | Manage selected movies |
+| Payment | Payment interface |
+| Profile | User profile |
 
-📱 Application Screens
+## 📂 Project Structure
 
-The application includes the following screens:
-
-Screen
-
-Description
-
-Login
-
-User login interface
-
-Register
-
-Account creation
-
-Intro
-
-Application introduction
-
-Home
-
-Main movie interface
-
-Explore
-
-Browse available movies
-
-Favorites
-
-Favorite movies
-
-Action
-
-Action movie category
-
-Comedy
-
-Comedy movie category
-
-Drama
-
-Drama movie category
-
-Disney
-
-Disney movie category
-
-Cart
-
-Selected movies
-
-Payment
-
-Payment interface
-
-Profile
-
-User profile
-
-🛠️ Technologies Used
-
-Programming Language: Java
-
-Platform: Android
-
-Development Environment: Android Studio
-
-Build System: Gradle
-
-User Interface: XML
-
-Version Control: Git & GitHub
-
-📂 Project Structure
-
+```text
 GoMovie/
 │
 ├── app/
@@ -124,74 +87,68 @@ GoMovie/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
+```
 
-🚀 Getting Started
+## 🚀 Getting Started
 
-Prerequisites
+### Prerequisites
 
-Before running the project, make sure you have:
+- Android Studio
+- JDK compatible with the project
+- Android SDK
+- Android Emulator or physical Android device
 
-Android Studio installed.
+### Installation
 
-JDK compatible with the project's Gradle configuration.
+**1. Clone the repository**
 
-Android SDK configured.
-
-Installation
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/Oumayma07/GoMovie.git
+```
 
-2. Open the project
+**2. Open the project**
 
-Open Android Studio and select the cloned GoMovie folder.
+Open Android Studio and select the GoMovie project folder.
 
-3. Synchronize Gradle
+**3. Synchronize Gradle**
 
-Wait for Android Studio to finish downloading dependencies and synchronizing the project.
+Wait for Gradle synchronization to complete.
 
-4. Run the application
+**4. Run the application**
 
-Connect an Android device or start an Android Emulator, then click Run.
+Connect an Android device or launch an emulator, then click the Run button in Android Studio.
 
-🎨 User Interface
+## 🎯 Project Objectives
 
-GoMovie provides a user-friendly interface with dedicated screens for browsing movies, managing favorites, selecting films, and accessing the reservation process.
+- Develop an Android mobile application.
+- Practice Java programming and Android development.
+- Design modern and user-friendly interfaces.
+- Implement navigation between multiple activities.
+- Create a movie browsing and reservation experience.
+- Improve mobile application development skills.
 
-Application screenshots can be added here.
+## 🔮 Future Improvements
 
-🎯 Project Objectives
+- Integration of a movie database API.
+- Secure backend authentication.
+- Real-time movie availability.
+- Online payment integration.
+- Movie ratings and reviews.
+- Improved reservation management.
 
-Develop an Android mobile application.
+## 👩‍💻 Project Information
 
-Practice Java programming and Android development.
+**Project Name:** GoMovie  
+**Platform:** Android  
+**Category:** Mobile Application Development  
+**Developer:** Oumayma Naghmouchi
 
-Understand navigation between activities.
+## 🔗 Repository
 
-Design user-friendly mobile interfaces.
+[GitHub – GoMovie](https://github.com/Oumayma07/GoMovie)
 
-Implement movie browsing and reservation features.
+---
 
-Improve skills in application organization and project management.
-
-🔮 Future Improvements
-
-Integrate a movie API for dynamic movie data.
-
-Implement a secure backend authentication system.
-
-Add real-time movie availability.
-
-Integrate an online payment gateway.
-
-Improve the reservation management system.
-
-Add movie ratings and reviews.
-
-👩‍💻 Project Information
-
-Project Name: GoMovie
-Platform: Android
-Category: Mobile Application Development
-Repository: Oumayma07/GoMovie
+<p align="center">
+  <strong>🎬 GoMovie – Your Next Movie Experience Starts Here! 🍿</strong>
+</p>
